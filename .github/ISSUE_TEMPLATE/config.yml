@@ -1,0 +1,4 @@
+# Configura a tela "New issue".
+# false = obriga a usar um dos formulários (Tarefa ou Bug), sem issue em branco.
+# Por quê: issue em branco vira "não funciona" sem contexto; o formulário força o mínimo.
+blank_issues_enabled: false
