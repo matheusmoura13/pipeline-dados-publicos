@@ -1,0 +1,19 @@
+[project]
+name = "pipeline-dados-publicos"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "databricks-sdk>=0.157.0",
+    "dbt-databricks<2",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

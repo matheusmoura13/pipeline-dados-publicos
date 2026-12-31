@@ -1,0 +1,64 @@
+# Formulário de issue para TAREFAS do backlog (um passo da aba "Passo a passo").
+# O GitHub mostra este arquivo como um formulário quando alguém clica em "New issue".
+name: Tarefa
+description: 'Um passo do plano, ex.: "S2.4 Manifest com hash"'
+title: "[S?.?] "            # prefixo com semana e passo, ex.: [S2.4] Manifest com hash
+labels: ["tarefa"]          # a label precisa existir no repo (Issues > Labels)
+body:
+  - type: dropdown
+    id: semana
+    attributes:
+      label: Semana
+      options: ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "Fase 2"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: camada
+    attributes:
+      label: Camada
+      options:
+        - Ambiente / setup
+        - Ingestão / bronze
+        - Silver
+        - Gold
+        - Orquestração / CI
+        - Dashboard
+        - Documentação
+    validations:
+      required: true
+
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: O que fazer
+      description: Copie o "Como" do passo no plano, ou descreva com suas palavras.
+      placeholder: "Gravar _manifest.json no Volume com nome, URL, hash MD5 e data. Pular arquivo com hash igual."
+    validations:
+      required: true
+
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por quê
+      description: O motivo da decisão. Ajuda quem revisa e vira material para o README.
+      placeholder: "A ANP republica arquivos corrigidos com o mesmo nome; só o hash detecta a mudança."
+
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Critério de pronto
+      description: Como saber que terminou. Seja verificável.
+      value: |
+        - [ ]
+        - [ ] PR aprovado e com merge na main
+    validations:
+      required: true
+
+  - type: dropdown
+    id: responsavel
+    attributes:
+      label: Responsável
+      options: ["Matheus", "Cesinha", "Os dois (pareamento)"]
+    validations:
+      required: true

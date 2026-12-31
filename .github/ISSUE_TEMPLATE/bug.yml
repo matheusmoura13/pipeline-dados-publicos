@@ -1,0 +1,50 @@
+# Formulário de issue para BUGS: algo que funcionava e quebrou, ou dado errado.
+name: Bug
+description: Algo quebrou ou um dado está errado
+title: "[Bug] "
+labels: ["bug"]             # a label "bug" já vem criada em todo repo novo
+body:
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      placeholder: "O Job falhou no teste accepted_range de valor_venda em fev/2027."
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+      placeholder: "dbt build verde, preços entre 0,50 e 30,00."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Rodar `dbt build --select stg_anp__precos`
+        2. Ver o teste falhando
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Log ou print
+      description: Cole o erro. Ele é formatado como código automaticamente.
+      render: shell
+
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde rodou
+      options:
+        - Máquina local
+        - GitHub Actions
+        - Job do Databricks
+        - Power BI
+    validations:
+      required: true
